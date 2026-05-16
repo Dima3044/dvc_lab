@@ -1,0 +1,34 @@
+stages:
+  clean:
+    cmd: python clean.py
+    outs:
+      - data/cleaned.csv
+
+  features:
+    cmd: python features.py
+    deps:
+      - data/cleaned.csv
+    outs:
+      - data/X_train.csv
+      - data/y_train.csv
+      - data/X_test.csv
+      - data/y_test.csv
+      - data/scaler.pkl
+
+  train:
+    cmd: python train.py
+    deps:
+      - data/X_train.csv
+      - data/y_train.csv
+    outs:
+      - models/model.pkl
+
+  evaluate:
+    cmd: python evaluate.py
+    deps:
+      - data/X_test.csv
+      - data/y_test.csv
+      - models/model.pkl
+    metrics:
+      - metrics/metrics.json:
+          cache: false
